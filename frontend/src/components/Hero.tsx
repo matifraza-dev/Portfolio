@@ -26,7 +26,7 @@ export default function Hero({ stats }: { stats: Stat[] }) {
             className="inline-flex items-center gap-2 font-mono text-xs text-skylight border border-skylight/30 rounded px-3 py-1 mb-8"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-teal animate-pulse" />
-            status --available for remote work Â· UTC+5
+            status --available for remote work · UTC+5
           </motion.div>
 
           <motion.h1
@@ -40,7 +40,7 @@ export default function Hero({ stats }: { stats: Stat[] }) {
           <motion.p variants={item} className="mt-6 max-w-xl text-lg text-muted leading-relaxed">
             Full Stack Developer and Technical Project Coordinator. Django REST
             backends, React/TypeScript frontends, and the sprint coordination
-            that keeps a 4-person team on schedule â€” from one person, remote,
+            that keeps a 4-person team on schedule — from one person, remote,
             from Pakistan.
           </motion.p>
 
