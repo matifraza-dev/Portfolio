@@ -1,4 +1,5 @@
-﻿import { useResumeBundle } from "./hooks/useResumeBundle";
+import { useResumeBundle } from "./hooks/useResumeBundle";
+import Preloader from "./components/Preloader";
 import { DotRippleBg } from "./components/DotRippleBg";
 import { OrbitRingsBg } from "./components/OrbitRingsBg";
 import Nav from "./components/Nav";
@@ -13,24 +14,26 @@ import Footer from "./components/Footer";
 
 export default function App() {
   const { data } = useResumeBundle();
-
-  if (!data) return null;
-
   return (
-    <div className="relative min-h-screen">
-      <DotRippleBg />
-      <OrbitRingsBg />
-      <div className="relative z-10">
-        <Nav />
-        <Hero stats={data.stats} />
-        <About />
-        <Experience experience={data.experience} education={data.education} />
-        <Projects projects={data.projects} />
-        <Skills skills={data.skills} />
-        <Tools />
-        <Contact />
-        <Footer />
-      </div>
-    </div>
+    <>
+      <Preloader />
+      {data && (
+        <div className="relative min-h-screen">
+          <DotRippleBg />
+          <OrbitRingsBg />
+          <div className="relative z-10">
+            <Nav />
+            <Hero stats={data.stats} />
+            <About />
+            <Experience experience={data.experience} education={data.education} />
+            <Projects projects={data.projects} />
+            <Skills skills={data.skills} />
+            <Tools />
+            <Contact />
+            <Footer />
+          </div>
+        </div>
+      )}
+    </>
   );
 }
