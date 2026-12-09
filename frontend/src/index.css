@@ -93,3 +93,63 @@
     transform: translate3d(-7%, -30px, 0) rotate(-12deg);
   }
 }
+
+@keyframes geoDriftA {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(12deg);
+  }
+  50% {
+    transform: translate3d(28px, -24px, 0) rotate(28deg);
+  }
+}
+
+@keyframes geoDriftB {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 26px, 0) scale(1.07);
+  }
+}
+
+@keyframes crossDriftA {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) rotate(45deg);
+  }
+}
+
+@keyframes crossDriftB {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-18px, 18px, 0) rotate(-45deg);
+  }
+}
+
+@keyframes orbitSpinA {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes orbitSpinB {
+  0% {
+    transform: rotate(360deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(0.97);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}

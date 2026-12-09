@@ -1,5 +1,6 @@
 ﻿import { useResumeBundle } from "./hooks/useResumeBundle";
 import { DotRippleBg } from "./components/DotRippleBg";
+import { OrbitRingsBg } from "./components/OrbitRingsBg";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -18,6 +19,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen">
       <DotRippleBg />
+      <OrbitRingsBg />
       <div className="relative z-10">
         <Nav />
         <Hero stats={data.stats} />
