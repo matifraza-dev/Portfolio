@@ -18,7 +18,7 @@ export default function Contact() {
     }
   }
 
-  const inputClass = "w-full bg-[#1a1a1a] border-0 outline outline-2 outline-offset-[3px] outline-white/10 rounded-xl px-4 py-3 text-sm text-fg placeholder:text-muted/40 focus:outline-[#D36938] focus:outline-offset-[5px] transition-all duration-200";
+  const inputClass = "w-full bg-[#F3F4F6] border-0 outline outline-2 outline-offset-[3px] outline-line rounded-xl px-4 py-3 text-sm text-fg placeholder:text-muted/40 focus:outline-[#D36938] focus:outline-offset-[5px] transition-all duration-200";
 
   return (
     <section id="contact" className="py-24 border-t border-line">

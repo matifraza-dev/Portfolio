@@ -53,9 +53,9 @@ function Row({ item, onClick }: { item: Item; onClick: () => void }) {
       href={item.href}
       onClick={onClick}
       {...extra}
-      className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-fg/90 hover:bg-white/5 transition-colors"
+      className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-[#E6EDF3]/90 hover:bg-white/5 transition-colors"
     >
-      <Icon className="w-4 h-4 text-muted" strokeWidth={1.75} />
+      <Icon className="w-4 h-4 text-[#8B99A8]" strokeWidth={1.75} />
       {item.label}
     </a>
   );
@@ -123,7 +123,7 @@ export default function Nav() {
             <a
               href="#top"
               onClick={close}
-              className="font-display font-semibold tracking-tight text-fg pr-3 md:pr-5 whitespace-nowrap"
+              className="font-display font-semibold tracking-tight text-[#E6EDF3] pr-3 md:pr-5 whitespace-nowrap"
             >
               Atif Raza
             </a>
@@ -137,7 +137,7 @@ export default function Nav() {
                   onClick={() => setOpen(open === g.key ? null : g.key)}
                   className={
                     "flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm transition-colors " +
-                    (open === g.key ? "ring-2 ring-[#EDE6D3] text-fg" : "text-muted hover:text-fg")
+                    (open === g.key ? "ring-2 ring-[#EDE6D3] text-[#E6EDF3]" : "text-[#8B99A8] hover:text-[#E6EDF3]")
                   }
                 >
                   {g.label}
@@ -163,7 +163,7 @@ export default function Nav() {
                 setMobile(!mobile);
                 setOpen(null);
               }}
-              className="md:hidden ml-1 p-2 text-muted hover:text-fg"
+              className="md:hidden ml-1 p-2 text-[#8B99A8] hover:text-[#E6EDF3]"
             >
               {mobile ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -199,7 +199,7 @@ export default function Nav() {
                 <div className="p-3 min-w-[260px]">
                   {GROUPS.map((g) => (
                     <div key={g.key} className="mb-2">
-                      <div className="px-3 pt-2 pb-1 font-mono text-[10px] tracking-[0.15em] text-muted uppercase">
+                      <div className="px-3 pt-2 pb-1 font-mono text-[10px] tracking-[0.15em] text-[#8B99A8] uppercase">
                         {g.label}
                       </div>
                       {g.items.map((item) => (

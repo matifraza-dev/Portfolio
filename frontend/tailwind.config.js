@@ -4,11 +4,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#0D1117",
-        panel: "#12191F",
-        line: "#232C34",
-        fg: "#E6EDF3",
-        muted: "#8B99A8",
+        ink: "#FFFFFF",
+        panel: "#F6F8FA",
+        line: "#D8DEE4",
+        fg: "#111827",
+        muted: "#5B6675",
         amber: "#FFB454",
         teal: "#4FD1C5",
       },
