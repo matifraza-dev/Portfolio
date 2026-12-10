@@ -64,7 +64,21 @@ function Row({ item, onClick }: { item: Item; onClick: () => void }) {
 export default function Nav() {
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null);useEffect(() => {
+  function onClick(e: MouseEvent) {
+    const a = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null;
+    if (!a) return;
+    const id = (a.getAttribute("href") || "").slice(1);
+    const el = id === "top" ? document.documentElement : document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    const y = id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY - 96;
+    window.scrollTo({ top: y, behavior: "smooth" });
+    history.replaceState(null, "", "#" + id);
+  }
+  document.addEventListener("click", onClick);
+  return () => document.removeEventListener("click", onClick);
+}, []);
 
   useEffect(() => {
     function onDown(e: MouseEvent) {

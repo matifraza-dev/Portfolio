@@ -1,6 +1,7 @@
 ﻿import { useState } from "react";
 import { motion } from "framer-motion";
-import { api } from "../lib/api";
+
+const FORM_URL = "https://formspree.io/f/mqegpqpj";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", company: "", message: "" });
@@ -10,10 +11,16 @@ export default function Contact() {
     e.preventDefault();
     setStatus("loading");
     try {
-      await api.post("/contact/", form);
+      const res = await fetch(FORM_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...form, _subject: "New portfolio message from " + form.name }),
+      });
+      if (!res.ok) throw new Error("Formspree returned " + res.status);
       setStatus("sent");
       setForm({ name: "", email: "", company: "", message: "" });
-    } catch {
+    } catch (err) {
+      console.error(err);
       setStatus("error");
     }
   }
