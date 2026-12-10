@@ -4,12 +4,10 @@ import { BG, FG, TOTAL_MS, EXIT_MS, ONCE } from './preloaderConfig'
 type Phase = 'in' | 'out' | 'done'
 
 const NAME = 'Atif Raza'
-const IN_MS = 450
 const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)'
-const EASE_IN = 'cubic-bezier(0.7, 0, 0.84, 0)'
-const BELOW = 'translateY(110%)'
-const ABOVE = 'translateY(-110%)'
-const HOME = 'translateY(0)'
+const IRIS = 'cubic-bezier(0.76, 0, 0.24, 1)'
+const OPEN = 'circle(72vmax at center)'
+const SHUT = 'circle(0px at center)'
 
 function alreadySeen() {
   if (!ONCE) return false
@@ -59,7 +57,6 @@ export default function Preloader() {
   if (phase === 'done') return null
 
   const out = phase === 'out'
-  const chars = NAME.split('')
 
   return (
     <div
@@ -67,47 +64,46 @@ export default function Preloader() {
       className="pointer-events-none fixed inset-0 z-[100] flex items-center justify-center"
       style={{
         backgroundColor: BG,
-        opacity: out ? 0 : 1,
-        transition: 'opacity ' + EXIT_MS + 'ms ease-out',
+        clipPath: out ? SHUT : OPEN,
+        transition: 'clip-path ' + EXIT_MS + 'ms ' + IRIS,
       }}
     >
-      <div className="flex flex-col items-center" style={{ color: FG }}>
-        <div
-          className="flex"
-          style={{ fontSize: 'clamp(2.5rem, 11vw, 8rem)', letterSpacing: '-0.03em', fontWeight: 500 }}
+      <div
+        className="flex flex-col items-center"
+        style={{
+          color: FG,
+          opacity: out ? 0 : 1,
+          transform: out ? 'scale(0.9)' : 'scale(1)',
+          transition: 'opacity ' + Math.round(EXIT_MS * 0.6) + 'ms ease-out, transform ' + EXIT_MS + 'ms ' + IRIS,
+        }}
+      >
+        <span
+          className="block whitespace-nowrap"
+          style={{
+            fontSize: 'clamp(2.5rem, 11vw, 8rem)',
+            fontWeight: 500,
+            opacity: armed ? 1 : 0,
+            filter: armed ? 'blur(0px)' : 'blur(14px)',
+            letterSpacing: armed ? '-0.03em' : '0.14em',
+            transition: 'opacity 600ms ease-out, filter 700ms ' + EASE_OUT + ', letter-spacing 800ms ' + EASE_OUT,
+          }}
         >
-          {chars.map(function (ch, i) {
-            const y = out ? ABOVE : armed ? HOME : BELOW
-            return (
-              <span key={i} className="inline-block overflow-hidden leading-[1.1]">
-                <span
-                  className="inline-block"
-                  style={{
-                    transform: y,
-                    transition: 'transform ' + (out ? 240 : IN_MS) + 'ms ' + (out ? EASE_IN : EASE_OUT),
-                    transitionDelay: (out ? i * 12 : i * 35) + 'ms',
-                  }}
-                >
-                  {ch === ' ' ? '\u00A0' : ch}
-                </span>
-              </span>
-            )
-          })}
-        </div>
+          {NAME}
+        </span>
         <span
           className="mt-4 block h-px w-full origin-center"
           style={{
             backgroundColor: FG,
-            opacity: 0.3,
+            opacity: 0.5,
             transform: armed ? 'scaleX(1)' : 'scaleX(0)',
-            transition: 'transform 600ms ' + EASE_OUT + ' 150ms',
+            transition: 'transform 600ms ' + EASE_OUT + ' 200ms',
           }}
         />
         <span
           className="mt-4 font-mono text-[10px] uppercase tracking-[0.3em]"
           style={{
-            opacity: armed ? 0.5 : 0,
-            transition: 'opacity 500ms ease-out 250ms',
+            opacity: armed ? 0.75 : 0,
+            transition: 'opacity 500ms ease-out 300ms',
           }}
         >
           Portfolio 2026
