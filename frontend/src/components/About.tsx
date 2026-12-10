@@ -20,23 +20,26 @@ export default function About() {
         >
           <div className="font-mono text-sm text-amber mb-3">01 / about</div>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold mb-6">
-            The bridge between the backlog and the backend.
+            You get the developer and the project manager in one person.
           </h2>
           <p className="text-muted leading-relaxed mb-4">
-            I'm a Full Stack Developer and Technical Project Coordinator. On
-            most teams those are two different hires — one writes the Django
-            models and React components, the other runs the sprint and
-            translates what stakeholders actually need into tickets a
-            developer can pick up. I've done both at once, on a live team,
-            for over two years.
+            Most teams hire one person to build the software and another to keep
+            the project on track. At SoftTechHolic I did both on the same team:
+            I ran the sprints, turned client requests into clear tasks, and then
+            wrote a lot of the Django and JavaScript code myself.
+          </p>
+          <p className="text-muted leading-relaxed mb-4">
+            Working with me looks like this. Before I build anything, I make
+            sure we agree on what "done" means. While I work, you get short,
+            honest updates, including when something is harder than expected.
+            When I hand it over, it's live, it works, and it's documented so the
+            next developer isn't lost.
           </p>
           <p className="text-muted leading-relaxed">
-            That means I can take a product from a Postgres schema to a
-            deployed React frontend, and also keep a small team's sprint on
-            schedule while I do it — no handoff gap where things get lost in
-            translation. I'm currently completing a BS in Computer Science at
-            Virtual University of Pakistan while building production
-            projects in parallel.
+            The projects I enjoy most are the ones with real users and messy
+            data, like dashboards, attendance systems and internal tools. I'm
+            also studying for a BS in Computer Science at Virtual University of
+            Pakistan, alongside client work.
           </p>
         </motion.div>
 
