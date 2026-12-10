@@ -1,5 +1,7 @@
 import { useResumeBundle } from "./hooks/useResumeBundle";
 import Preloader from "./components/Preloader";
+import Reveal from "./components/Reveal";
+import ScrollProgress from "./components/ScrollProgress";
 import { DotRippleBg } from "./components/DotRippleBg";
 import { OrbitRingsBg } from "./components/OrbitRingsBg";
 import Nav from "./components/Nav";
@@ -18,19 +20,36 @@ export default function App() {
     <>
       <Preloader />
       {data && (
-        <div className="relative min-h-screen">
+        <div className="site-shell relative min-h-screen">
           <DotRippleBg />
           <OrbitRingsBg />
+          <ScrollProgress />
           <div className="relative z-10">
             <Nav />
-            <Hero stats={data.stats} />
-            <About />
-            <Experience experience={data.experience} education={data.education} />
-            <Projects projects={data.projects} />
-            <Skills skills={data.skills} />
-            <Tools />
-            <Contact />
-            <Footer />
+            <Reveal afterPreloader>
+              <Hero stats={data.stats} />
+            </Reveal>
+            <Reveal>
+              <About />
+            </Reveal>
+            <Reveal>
+              <Experience experience={data.experience} education={data.education} />
+            </Reveal>
+            <Reveal>
+              <Projects projects={data.projects} />
+            </Reveal>
+            <Reveal>
+              <Skills skills={data.skills} />
+            </Reveal>
+            <Reveal>
+              <Tools />
+            </Reveal>
+            <Reveal>
+              <Contact />
+            </Reveal>
+            <Reveal>
+              <Footer />
+            </Reveal>
           </div>
         </div>
       )}
