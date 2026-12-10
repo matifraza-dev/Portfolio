@@ -72,9 +72,8 @@ export default function Nav() {
     const el = id === "top" ? document.documentElement : document.getElementById(id);
     if (!el) return;
     e.preventDefault();
-    const y = id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY - 96;
-    window.scrollTo({ top: y, behavior: "smooth" });
-    history.replaceState(null, "", "#" + id);
+    
+(el as HTMLElement).style.scrollMarginTop = "96px"; el.scrollIntoView({ behavior: "smooth", block: "start" });    history.replaceState(null, "", "#" + id);
   }
   document.addEventListener("click", onClick);
   return () => document.removeEventListener("click", onClick);
