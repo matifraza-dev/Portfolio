@@ -70,7 +70,7 @@ export default function Preloader() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[100]"
       style={{
-        clipPath: out ? SHUT : OPEN,
+        backgroundColor: '#ffffff', clipPath: out ? SHUT : OPEN,
         transition: 'clip-path ' + EXIT_MS + 'ms ' + IRIS,
       }}
     >
