@@ -10,7 +10,7 @@ type Group = { key: string; label: string; items: Item[] };
 function GitHubIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.070 3.633 17.700 3.633 17.700c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.070 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.760-1.605-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.465-2.380 1.235-3.220-.135-.303-.540-1.523.105-3.176 0 0 1.005-.322 3.300 1.230.960-.267 1.980-.399 3.000-.405 1.020.006 2.040.138 3.000.405 2.280-1.552 3.285-1.230 3.285-1.230.645 1.653.240 2.873.120 3.176.765.840 1.230 1.910 1.230 3.220 0 4.610-2.805 5.625-5.475 5.920.420.360.810 1.096.810 2.220 0 1.606-.015 2.896-.015 3.286 0 .315.210.690.825.570C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
     </svg>
   );
 }
@@ -22,6 +22,9 @@ function LinkedInIcon({ className }: { className?: string }) {
     </svg>
   );
 }
+
+const GITHUB = "https://github.com/matifraza-dev";
+const LINKEDIN = "https://www.linkedin.com/in/atif-raza-6346002b4/";
 
 const GROUPS: Group[] = [
   {
@@ -39,35 +42,26 @@ const GROUPS: Group[] = [
     items: [
       { label: "About me", href: "#about", icon: User },
       { label: "Contact", href: "#contact", icon: Mail },
-      { label: "GitHub", href: "https://github.com/matifraza-dev", icon: GitHubIcon, external: true },
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/atif-raza-6346002b4/", icon: LinkedInIcon, external: true },
+      { label: "GitHub", href: GITHUB, icon: GitHubIcon, external: true },
+      { label: "LinkedIn", href: LINKEDIN, icon: LinkedInIcon, external: true },
     ],
   },
 ];
 
-// Scrolls to a section by its id. Runs after the menu has finished closing,
-// because the closing animation resizes the navbar and cancels a smooth scroll.
-function scrollToHash(href: string) {
-  const id = href.slice(1);
-  const el = document.getElementById(id);
-  if (!el) return;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  el.style.scrollMarginTop = "96px";
-  el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-  history.replaceState(null, "", "#" + id);
+let preloaderDone = false;
+if (typeof window !== "undefined") {
+  window.addEventListener("preloader:done", () => {
+    preloaderDone = true;
+  });
 }
 
-function Row({ item, onNavigate }: { item: Item; onNavigate: (href: string) => void }) {
+function Row({ item, onClick }: { item: Item; onClick: () => void }) {
   const Icon = item.icon;
   const extra = item.external ? { target: "_blank", rel: "noreferrer" } : {};
   return (
     <a
       href={item.href}
-      onClick={(e) => {
-        if (item.external) return;
-        e.preventDefault();
-        onNavigate(item.href);
-      }}
+      onClick={onClick}
       {...extra}
       className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-[#E6EDF3]/90 hover:bg-white/5 transition-colors"
     >
@@ -77,10 +71,17 @@ function Row({ item, onNavigate }: { item: Item; onNavigate: (href: string) => v
   );
 }
 
-export default function Nav() {
+function Bar({ floating, visible, ready }: { floating: boolean; visible: boolean; ready: boolean }) {
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!visible) {
+      setOpen(null);
+      setMobile(false);
+    }
+  }, [visible]);
 
   useEffect(() => {
     function onDown(e: MouseEvent) {
@@ -108,47 +109,49 @@ export default function Nav() {
     setMobile(false);
   }
 
-  // Close the menu first, then scroll once its closing animation is done.
-  function navigate(href: string) {
-    const wasOpen = open !== null || mobile;
-    close();
-    window.setTimeout(() => scrollToHash(href), wasOpen ? 260 : 0);
-  }
-
   const active = GROUPS.find((g) => g.key === open);
 
   return (
     <motion.header
       initial={{ y: -40, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
+      animate={ready ? { y: 0, opacity: 1 } : { y: -40, opacity: 0 }}
       transition={{ duration: 0.5 }}
       className="fixed top-0 inset-x-0 z-50 flex justify-center pointer-events-none px-3"
     >
-      <div ref={ref} className="relative pointer-events-auto max-w-full">
-        <span
-          aria-hidden
-          className="absolute top-0 -left-5 w-5 h-5"
-          style={{ background: "radial-gradient(circle at 0 100%, transparent 19px, #000 20px)" }}
-        />
-        <span
-          aria-hidden
-          className="absolute top-0 -right-5 w-5 h-5"
-          style={{ background: "radial-gradient(circle at 100% 100%, transparent 19px, #000 20px)" }}
-        />
+      <div
+        ref={ref}
+        className="relative pointer-events-auto max-w-full"
+        style={{ marginTop: floating ? 12 : 0 }}
+      >
+        {!floating && (
+          <>
+            <span
+              aria-hidden
+              className="absolute top-0 -left-5 w-5 h-5"
+              style={{ background: "radial-gradient(circle at 0 100%, transparent 19px, #000 20px)" }}
+            />
+            <span
+              aria-hidden
+              className="absolute top-0 -right-5 w-5 h-5"
+              style={{ background: "radial-gradient(circle at 100% 100%, transparent 19px, #000 20px)" }}
+            />
+          </>
+        )}
 
         <motion.div
           layout
           transition={{ type: "spring", stiffness: 380, damping: 34 }}
-          style={{ borderBottomLeftRadius: 28, borderBottomRightRadius: 28 }}
-          className="bg-black border-x border-b border-white/10 overflow-hidden"
+          style={
+            floating
+              ? { borderRadius: 28, boxShadow: "0 8px 30px rgba(0,0,0,0.25)" }
+              : { borderBottomLeftRadius: 28, borderBottomRightRadius: 28 }
+          }
+          className={"bg-black border-white/10 overflow-hidden " + (floating ? "border" : "border-x border-b")}
         >
           <div className="flex items-center gap-1 px-4 py-2.5">
             <a
               href="#top"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate("#top");
-              }}
+              onClick={close}
               className="font-display font-semibold tracking-tight text-[#E6EDF3] pr-3 md:pr-5 whitespace-nowrap"
             >
               Atif Raza
@@ -167,19 +170,14 @@ export default function Nav() {
                   }
                 >
                   {g.label}
-                  <ChevronDown
-                    className={"w-3.5 h-3.5 transition-transform " + (open === g.key ? "rotate-180" : "")}
-                  />
+                  <ChevronDown className={"w-3.5 h-3.5 transition-transform " + (open === g.key ? "rotate-180" : "")} />
                 </button>
               ))}
             </nav>
 
             <a
               href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate("#contact");
-              }}
+              onClick={close}
               className="ml-2 md:ml-4 whitespace-nowrap font-mono text-sm px-4 py-1.5 rounded-full bg-[#D36938] text-white font-medium outline outline-2 outline-offset-[3px] outline-[#D36938] hover:outline-offset-[5px] transition-all duration-200"
             >
               Start a project
@@ -209,7 +207,7 @@ export default function Nav() {
               >
                 <div key={active.key} className="grid grid-cols-2 gap-1 p-3 min-w-[460px]">
                   {active.items.map((item) => (
-                    <Row key={item.label} item={item} onNavigate={navigate} />
+                    <Row key={item.label} item={item} onClick={close} />
                   ))}
                 </div>
               </motion.div>
@@ -232,7 +230,7 @@ export default function Nav() {
                         {g.label}
                       </div>
                       {g.items.map((item) => (
-                        <Row key={item.label} item={item} onNavigate={navigate} />
+                        <Row key={item.label} item={item} onClick={close} />
                       ))}
                     </div>
                   ))}
@@ -243,5 +241,72 @@ export default function Nav() {
         </motion.div>
       </div>
     </motion.header>
+  );
+}
+
+export default function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (preloaderDone || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setReady(true);
+      return undefined;
+    }
+    const show = () => setReady(true);
+    window.addEventListener("preloader:done", show, { once: true });
+    const t = window.setTimeout(show, 3000);
+    return () => {
+      window.removeEventListener("preloader:done", show);
+      window.clearTimeout(t);
+    };
+  }, []);
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 24);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    function onClick(e: MouseEvent) {
+      const a = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!a) return;
+      const id = (a.getAttribute("href") || "").slice(1);
+      const el = id === "top" ? document.documentElement : document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      const y = id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top: y, behavior: "smooth" });
+      history.replaceState(null, "", "#" + id);
+    }
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
+  return (
+    <>
+      <div
+        style={{
+          opacity: scrolled ? 0 : 1,
+          visibility: scrolled ? "hidden" : "visible",
+          transition: "opacity 300ms ease, visibility 0s linear " + (scrolled ? "300ms" : "0s"),
+        }}
+      >
+        <Bar floating={false} visible={!scrolled} ready={ready} />
+      </div>
+      <div
+        style={{
+          opacity: scrolled ? 1 : 0,
+          visibility: scrolled ? "visible" : "hidden",
+          transition: "opacity 300ms ease, visibility 0s linear " + (scrolled ? "0s" : "300ms"),
+        }}
+      >
+        <Bar floating visible={scrolled} ready={ready} />
+      </div>
+    </>
   );
 }
