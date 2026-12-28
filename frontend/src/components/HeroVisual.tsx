@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 const LINES = [
   { prompt: "$", text: "git push origin main", color: "text-fg" },
   { prompt: "", text: "Deploying to production...", color: "text-muted" },
-  { prompt: "", text: "Build complete (2.4s)", color: "text-teal" },
-  { prompt: "", text: "Django API -- 200 OK", color: "text-teal" },
-  { prompt: "", text: "React app -- live", color: "text-teal" },
+  { prompt: "", text: "Build complete (2.4s)", color: "text-[#0B7F74]" },
+  { prompt: "", text: "Django API -- 200 OK", color: "text-[#0B7F74]" },
+  { prompt: "", text: "React app -- live", color: "text-[#0B7F74]" },
   { prompt: "$", text: "curl -I https://api.atifraza.dev", color: "text-fg" },
   { prompt: "", text: "HTTP/2 200 OK", color: "text-sky" },
 ];
@@ -84,7 +84,7 @@ export default function HeroVisual() {
         <div className="flex items-center gap-2 px-4 py-3 border-b border-line bg-ink/40">
           <span className="w-3 h-3 rounded-full bg-muted/40" />
           <span className="w-3 h-3 rounded-full bg-sky/60" />
-          <span className="w-3 h-3 rounded-full bg-[#D36938]/70" />
+          <span className="w-3 h-3 rounded-full bg-[#3eb3e9]/70" />
           <span className="ml-2 font-mono text-[11px] text-muted">deploy.sh</span>
         </div>
         <div className="p-5 font-mono text-[13px] leading-relaxed min-h-[220px]">

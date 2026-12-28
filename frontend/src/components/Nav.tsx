@@ -148,7 +148,7 @@ function Bar({ floating, visible, ready }: { floating: boolean; visible: boolean
           }
           className={"bg-black border-white/10 overflow-hidden " + (floating ? "border" : "border-x border-b")}
         >
-          <div className="flex items-center gap-1 px-4 py-2.5">
+          <div className="flex items-center gap-1 px-4 py-2">
             <a
               href="#top"
               onClick={close}
@@ -178,7 +178,7 @@ function Bar({ floating, visible, ready }: { floating: boolean; visible: boolean
             <a
               href="#contact"
               onClick={close}
-              className="ml-2 md:ml-4 whitespace-nowrap font-mono text-sm px-4 py-1.5 rounded-full bg-[#D36938] text-white font-medium outline outline-2 outline-offset-[3px] outline-[#D36938] hover:outline-offset-[5px] transition-all duration-200"
+              className="ml-2 md:ml-4 whitespace-nowrap font-mono text-sm px-4 py-1 rounded-full bg-[#3eb3e9] text-[#0a0a0a] font-medium outline outline-2 outline-offset-[3px] outline-[#3eb3e9] hover:outline-offset-[5px] transition-all duration-200"
             >
               Start a project
             </a>
@@ -245,7 +245,7 @@ function Bar({ floating, visible, ready }: { floating: boolean; visible: boolean
 }
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(true);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -264,7 +264,7 @@ export default function Nav() {
 
   useEffect(() => {
     function onScroll() {
-      setScrolled(window.scrollY > 24);
+      setScrolled(true);
     }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -279,8 +279,8 @@ export default function Nav() {
       const el = id === "top" ? document.documentElement : document.getElementById(id);
       if (!el) return;
       e.preventDefault();
-      const y = id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY - 96;
-      window.scrollTo({ top: y, behavior: "smooth" });
+      const inNav = !!a.closest('header'); window.setTimeout(() => { (el as HTMLElement).style.scrollMarginTop = '96px'; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, inNav ? 260 : 0);
+      
       history.replaceState(null, "", "#" + id);
     }
     document.addEventListener("click", onClick);

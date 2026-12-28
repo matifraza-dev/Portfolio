@@ -32,7 +32,7 @@ function CheckList({ checks }: { checks: { passed: boolean; label: string; detai
     <ul className="mt-4 space-y-2">
       {checks.map((c) => (
         <li key={c.label} className="flex gap-3 text-sm">
-          <span className={c.passed ? "text-teal" : "text-amber"}>{c.passed ? "âœ“" : "!"}</span>
+          <span className={c.passed ? "text-[#0B7F74]" : "text-amber"}>{c.passed ? "âœ“" : "!"}</span>
           <span>
             <span className="text-fg">{c.label}</span>{" "}
             <span className="text-muted">— {c.detail}</span>
@@ -131,7 +131,7 @@ export default function Tools() {
               <button
                 type="submit"
                 disabled={loading}
-                className="px-6 py-3 rounded bg-[#D36938] text-ink font-medium hover:bg-[#D36938]/90 transition-colors disabled:opacity-50 shrink-0"
+                className="px-6 py-3 rounded bg-[#3eb3e9] text-ink font-medium hover:bg-[#3eb3e9]/90 transition-colors disabled:opacity-50 shrink-0"
               >
                 {loading ? "Analyzingâ€¦" : "Run"}
               </button>

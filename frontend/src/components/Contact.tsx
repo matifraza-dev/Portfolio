@@ -25,7 +25,7 @@ export default function Contact() {
     }
   }
 
-  const inputClass = "w-full bg-[#F3F4F6] border-0 outline outline-2 outline-offset-[3px] outline-line rounded-xl px-4 py-3 text-sm text-fg placeholder:text-muted/40 focus:outline-[#D36938] focus:outline-offset-[5px] transition-all duration-200";
+  const inputClass = "w-full bg-[#F3F4F6] border-0 outline outline-2 outline-offset-[3px] outline-line rounded-xl px-4 py-3 text-sm text-fg placeholder:text-muted/40 focus:outline-[#3eb3e9] focus:outline-offset-[5px] transition-all duration-200";
 
   return (
     <section id="contact" className="py-24 border-t border-line">
@@ -76,11 +76,11 @@ export default function Contact() {
             <textarea required rows={4} placeholder="What are you building?" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className={inputClass + " resize-none"} />
           </div>
 
-          <button type="submit" disabled={status === "loading"} className="font-mono text-sm px-8 py-3 rounded-xl border-0 outline outline-2 outline-offset-[3px] outline-[#D36938] bg-[#D36938] text-white font-medium hover:outline-offset-[5px] transition-all duration-200 disabled:opacity-40">
+          <button type="submit" disabled={status === "loading"} className="font-mono text-sm px-8 py-3 rounded-xl border-0 outline outline-2 outline-offset-[3px] outline-[#3eb3e9] bg-[#3eb3e9] text-[#0a0a0a] font-medium hover:outline-offset-[5px] transition-all duration-200 disabled:opacity-40">
             {status === "loading" ? "Sending..." : "Send message ->"}
           </button>
 
-          {status === "sent" && <p className="font-mono text-xs text-teal tracking-wide">Sent. I will reply within 24 hours.</p>}
+          {status === "sent" && <p className="font-mono text-xs text-[#0B7F74] tracking-wide">Sent. I will reply within 24 hours.</p>}
           {status === "error" && <p className="font-mono text-xs text-amber tracking-wide">Could not send. Email matifraza512@gmail.com directly.</p>}
         </motion.form>
       </div>

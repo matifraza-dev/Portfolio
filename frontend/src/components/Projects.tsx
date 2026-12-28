@@ -61,7 +61,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
                 <div className="grid sm:grid-cols-2 gap-x-8 gap-y-4 mb-6">
                   {p.highlights.map((h) => (
                     <div key={h.id}>
-                      <div className="text-xs font-mono text-teal mb-1">{h.label}</div>
+                      <div className="text-xs font-mono text-[#0B7F74] mb-1">{h.label}</div>
                       <div className="text-sm text-muted leading-relaxed">{h.text}</div>
                     </div>
                   ))}

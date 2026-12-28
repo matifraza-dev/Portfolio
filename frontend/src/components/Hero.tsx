@@ -45,8 +45,8 @@ export default function Hero({ stats }: { stats: Stat[] }) {
           </motion.p>
 
           <motion.div variants={item} className="mt-9 flex flex-wrap items-center justify-start gap-4">
-            <a href="#projects" className="px-5 py-3 rounded-xl outline outline-2 outline-offset-[3px] outline-[#D36938] bg-[#D36938] text-white font-medium hover:outline-offset-[5px] transition-all duration-200">See the work</a>
-            <a href="#contact" className="px-5 py-3 rounded-xl outline outline-2 outline-offset-[3px] outline-[#D36938] bg-transparent text-fg font-medium hover:outline-offset-[5px] transition-all duration-200">Start a project</a>
+            <a href="#projects" className="px-5 py-3 rounded-xl outline outline-2 outline-offset-[3px] outline-[#3eb3e9] bg-[#3eb3e9] text-[#0a0a0a] font-medium hover:outline-offset-[5px] transition-all duration-200">See the work</a>
+            <a href="#contact" className="px-5 py-3 rounded-xl outline outline-2 outline-offset-[3px] outline-[#3eb3e9] bg-transparent text-fg font-medium hover:outline-offset-[5px] transition-all duration-200">Start a project</a>
           </motion.div>
 
           <motion.div
