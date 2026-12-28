@@ -153,3 +153,36 @@
     transform: rotate(0deg) scale(1);
   }
 }
+
+@keyframes auroraWaveA {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(36px, -24px, 0) scaleY(1.08);
+  }
+}
+
+@keyframes auroraWaveB {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(-40px, 28px, 0) scaleY(0.94);
+  }
+}
+
+@keyframes streamCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.stream-card-anim {
+  animation: streamCardIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
