@@ -1,41 +1,23 @@
-import { useEffect, useRef } from "react";
-import type { CSSProperties } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
-const GRID = "48px 48px";
-const line = (c: string) =>
-  "linear-gradient(" + c + " 1px, transparent 1px), linear-gradient(90deg, " + c + " 1px, transparent 1px)";
-const MASK = "radial-gradient(280px circle at var(--mx) var(--my), #000 0%, transparent 100%)";
+const BLOBS = [
+  { cls: "top-[-12%] left-[-8%] h-[560px] w-[560px] bg-[#3eb3e9]/45", x: [0, 220, -60, 0], y: [0, 120, 200, 0], s: [1, 1.2, 0.95, 1], d: 18 },
+  { cls: "top-[8%] right-[-10%] h-[520px] w-[520px] bg-[#7dd3fc]/55", x: [0, -200, 80, 0], y: [0, 160, -40, 0], s: [1, 0.9, 1.15, 1], d: 22 },
+  { cls: "bottom-[-18%] left-[28%] h-[600px] w-[600px] bg-[#67e8f9]/35", x: [0, 160, -140, 0], y: [0, -120, 40, 0], s: [1, 1.1, 0.9, 1], d: 26 },
+];
 
 export function AnimatedBackground() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const move = (e: MouseEvent) => {
-      el.style.setProperty("--mx", e.clientX + "px");
-      el.style.setProperty("--my", e.clientY + "px");
-    };
-    window.addEventListener("mousemove", move);
-    return () => window.removeEventListener("mousemove", move);
-  }, []);
-
+  const reduce = useReducedMotion();
   return (
-    <div
-      ref={ref}
-      aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-      style={{ "--mx": "70%", "--my": "30%" } as CSSProperties}
-    >
-      <div className="absolute inset-0" style={{ backgroundImage: line("rgba(15,23,42,0.06)"), backgroundSize: GRID }} />
-      <div
-        className="absolute inset-0"
-        style={{ backgroundImage: line("rgba(62,179,233,0.7)"), backgroundSize: GRID, WebkitMaskImage: MASK, maskImage: MASK }}
-      />
-      <div
-        className="absolute inset-0"
-        style={{ background: "radial-gradient(420px circle at var(--mx) var(--my), rgba(62,179,233,0.12), transparent 70%)" }}
-      />
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      {BLOBS.map((b, i) => (
+        <motion.div
+          key={i}
+          className={"absolute rounded-full blur-[100px] " + b.cls}
+          animate={reduce ? undefined : { x: b.x, y: b.y, scale: b.s }}
+          transition={{ duration: b.d, repeat: Infinity, ease: "easeInOut" }}
+        />
+      ))}
     </div>
   );
 }
