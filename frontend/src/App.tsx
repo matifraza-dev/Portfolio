@@ -3,6 +3,7 @@ import Preloader from "./components/Preloader";
 import Reveal from "./components/Reveal";
 import ScrollProgress from "./components/ScrollProgress";
 import Nav from "./components/Nav";
+import { AnimatedBackground } from "./components/AnimatedBackground";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Experience from "./components/Experience";
@@ -21,6 +22,7 @@ export default function App() {
         <div className="site-shell relative min-h-screen">
           <ScrollProgress />
           <div className="relative z-10">
+            <AnimatedBackground />
             <Nav />
             <Reveal afterPreloader>
               <Hero stats={data.stats} />
